@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Weather App</title>
+		<link rel="stylesheet" href="css/styles.css" />
+		<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+	</head>
+	<body>
+		<main>
+			<section class="top-navigation">
+				<div class="search-location-container">
+					<form action="#" class="search-location-form">
+						<svg
+							fill="currentColor"
+							class="search-button"
+							aria-hidden="true"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							xmlns="http://www.w3.org/2000/svg">
+							<path
+								d="M10 2.75a7.25 7.25 0 015.63 11.82l4.9 4.9a.75.75 0 01-.98 1.13l-.08-.07-4.9-4.9A7.25 7.25 0 1110 2.75zm0 1.5a5.75 5.75 0 100 11.5 5.75 5.75 0 000-11.5z"
+								fill="currentColor"></path>
+						</svg>
+						<svg
+							color="#445353"
+							fill="currentColor"
+							class="clear-search-button"
+							aria-hidden="true"
+							width="20"
+							height="20"
+							viewBox="0 0 20 20"
+							xmlns="http://www.w3.org/2000/svg">
+							<path
+								d="M10 2a8 8 0 110 16 8 8 0 010-16zM7.8 7.11a.5.5 0 00-.63.06l-.06.07a.5.5 0 00.06.64L9.3 10l-2.12 2.12-.06.07a.5.5 0 00.06.64l.07.06c.2.13.47.11.64-.06L10 10.7l2.12 2.12.07.06c.2.13.46.11.64-.06l.06-.07a.5.5 0 00-.06-.64L10.7 10l2.12-2.12.06-.07a.5.5 0 00-.06-.64l-.07-.06a.5.5 0 00-.64.06L10 9.3 7.88 7.17l-.07-.06z"
+								fill="currentColor"></path>
+						</svg>
+						<input
+							type="text"
+							class="search-location-input"
+							placeholder="Search for a location..." />
+						<div class="search-options-container"></div>
+					</form>
+					<div class="config-button-container">
+						<button class="config-button">
+							<svg
+								class="config-icon"
+								color="#445353"
+								fill="currentColor"
+								aria-hidden="true"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M12.01 2.25c.74 0 1.47.1 2.18.25.32.07.55.33.59.65l.17 1.53a1.38 1.38 0 001.92 1.11l1.4-.61c.3-.13.64-.06.85.17a9.8 9.8 0 012.2 3.8c.1.3 0 .63-.26.82l-1.24.92a1.38 1.38 0 000 2.22l1.24.92c.26.19.36.52.27.82a9.8 9.8 0 01-2.2 3.8.75.75 0 01-.85.17l-1.4-.62a1.38 1.38 0 00-1.93 1.12l-.17 1.52a.75.75 0 01-.58.65 9.52 9.52 0 01-4.4 0 .75.75 0 01-.57-.65l-.17-1.52a1.38 1.38 0 00-1.93-1.11l-1.4.62a.75.75 0 01-.85-.18 9.8 9.8 0 01-2.2-3.8c-.1-.3 0-.63.27-.82l1.24-.92a1.38 1.38 0 000-2.22l-1.24-.92a.75.75 0 01-.28-.82 9.8 9.8 0 012.2-3.8c.23-.23.57-.3.86-.17l1.4.62c.4.17.86.15 1.25-.08.38-.22.63-.6.68-1.04l.17-1.53a.75.75 0 01.58-.65c.72-.16 1.45-.24 2.2-.25zM12 9a3 3 0 100 6 3 3 0 000-6z"
+									fill="currentColor"></path>
+							</svg>
+						</button>
+						<div class="setting-box hide">
+							<div class="temp-unit-selector">
+								<button class="settings-option-button">
+									<div class="icon-container">
+										<svg
+											fill="currentColor"
+											class="unit-icon"
+											aria-hidden="true"
+											width="24"
+											height="24"
+											viewBox="0 0 24 24"
+											xmlns="http://www.w3.org/2000/svg">
+											<path
+												d="M12 2a3.25 3.25 0 013.24 3.07l.01.18v7.95l.08.07a4.99 4.99 0 011.64 3.22l.02.26.01.25a5 5 0 11-8.51-3.56l.18-.17.08-.07V5.25a3.25 3.25 0 012.88-3.23l.19-.01L12 2zm0 1.5c-.92 0-1.67.7-1.74 1.6l-.01.15v8.7l-.3.22a3.5 3.5 0 104.27.13l-.16-.13-.3-.22-.01-8.7c0-.97-.78-1.75-1.75-1.75zM12 8c.41 0 .75.34.75.75v5.86a2.5 2.5 0 11-1.5 0V8.75c0-.41.34-.75.75-.75z"
+												fill="currentColor"></path>
+										</svg>
+									</div>
+									<div class="temp-unit">Celcius</div>
+								</button>
+							</div>
+							<div class="speed-unit-selector">
+								<button class="speed-unit-button">
+									<div class="icon-container">
+										<svg
+											fill="currentColor"
+											class="unit-icon"
+											aria-hidden="true"
+											width="24"
+											height="24"
+											viewBox="0 0 24 24"
+											xmlns="http://www.w3.org/2000/svg">
+											<path
+												d="M10.45 15.5q.625.625 1.575.588T13.4 15.4L19 7l-8.4 5.6q-.65.45-.712 1.362t.562 1.538M5.1 20q-.55 0-1.012-.238t-.738-.712q-.65-1.175-1-2.437T2 14q0-2.075.788-3.9t2.137-3.175q1.35-1.35 3.175-2.137T12 4q2.05 0 3.85.775T19 6.888q1.35 1.337 2.15 3.125t.825 3.837q.025 1.375-.312 2.688t-1.038 2.512q-.275.475-.737.713T18.874 20z" />
+										</svg>
+									</div>
+									<div class="speed-unit">km/h</div>
+								</button>
+							</div>
+							<div class="theme-selector">
+								<button class="settings-option-button">
+									<div class="icon-container">
+										<svg
+											fill="currentColor"
+											class="theme-icon light-theme"
+											aria-hidden="true"
+											width="24"
+											height="24"
+											viewBox="0 0 24 24"
+											xmlns="http://www.w3.org/2000/svg">
+											<path
+												d="M12 2c.41 0 .75.34.75.75v1.5a.75.75 0 01-1.5 0v-1.5c0-.41.34-.75.75-.75zm0 15a5 5 0 100-10 5 5 0 000 10zm0-1.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7zm9.25-2.75a.75.75 0 000-1.5h-1.5a.75.75 0 000 1.5h1.5zM12 19c.41 0 .75.34.75.75v1.5a.75.75 0 01-1.5 0v-1.5c0-.41.34-.75.75-.75zm-7.75-6.25a.75.75 0 000-1.5h-1.5a.75.75 0 000 1.5h1.5zm-.03-8.53c.3-.3.77-.3 1.06 0l1.5 1.5a.75.75 0 01-1.06 1.06l-1.5-1.5a.75.75 0 010-1.06zm1.06 15.56a.75.75 0 11-1.06-1.06l1.5-1.5a.75.75 0 111.06 1.06l-1.5 1.5zm14.5-15.56a.75.75 0 00-1.06 0l-1.5 1.5a.75.75 0 001.06 1.06l1.5-1.5c.3-.3.3-.77 0-1.06zm-1.06 15.56a.75.75 0 101.06-1.06l-1.5-1.5a.75.75 0 10-1.06 1.06l1.5 1.5z"
+												fill="currentColor"></path>
+										</svg>
+									</div>
+									<div class="theme-name">Light</div>
+								</button>
+							</div>
+							<div class="location-selector">
+								<button class="location-settings-option-button">
+									<div class="icon-container">
+										<svg
+											fill="currentColor"
+											class="location-icon"
+											aria-hidden="true"
+											width="24"
+											height="24"
+											viewBox="0 0 24 24"
+											xmlns="http://www.w3.org/2000/svg">
+											<path
+												d="M12 12q.825 0 1.413-.587T14 10q0-.825-.587-1.412T12 8q-.825 0-1.412.588T10 10q0 .825.588 1.413T12 12m0 7.35q3.05-2.8 4.525-5.087T18 10.2q0-2.725-1.737-4.462T12 4Q9.475 4 7.738 5.738T6 10.2q0 1.775 1.475 4.063T12 19.35M12 22q-4.025-3.425-6.012-6.362T4 10.2q0-3.75 2.413-5.975T12 2q3.175 0 5.588 2.225T20 10.2q0 2.5-1.987 5.438T12 22m0-12" />
+										</svg>
+									</div>
+									<div class="default-location">Locations</div>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="general-brief">
+				<div class="top-container">
+					<div class="weather-status-icon">
+						<img
+							src="assets/icons/day/113.svg"
+							alt="Weather status image"
+							id="weather-status-icon" />
+					</div>
+					<div class="temperature-container">
+						<span class="f-start temperature" id="temperature"></span>
+						<p
+							class="f-start medium-text light-text"
+							id="weather-description"></p>
+					</div>
+					<div class="min-max-container">
+						<div class="min-max">
+							<div class="min">
+								<div class="left-container">
+									<svg
+										color="#445353"
+										fill="currentColor"
+										aria-hidden="true"
+										width="24"
+										height="24"
+										viewBox="0 0 24 24"
+										xmlns="http://www.w3.org/2000/svg">
+										<path
+											d="M19.72 13.7a1 1 0 00-1.43-1.4L13 17.67V4a1 1 0 10-2 0v13.66L5.72 12.3a1 1 0 00-1.43 1.4l6.82 6.93c.5.5 1.3.5 1.78 0l6.83-6.93z"
+											fill="currentColor"></path>
+									</svg>
+								</div>
+								<div class="right-container">
+									<p class="min-temp light-text">Min</p>
+									<p class="temp medium-text" id="min-temp"></p>
+								</div>
+							</div>
+							<div class="max">
+								<div class="left-container">
+									<svg
+										color="#445353"
+										fill="currentColor"
+										aria-hidden="true"
+										width="24"
+										height="24"
+										viewBox="0 0 24 24"
+										xmlns="http://www.w3.org/2000/svg">
+										<path
+											d="M4.28 10.3a1 1 0 001.43 1.4L11 6.33V20a1 1 0 102 0V6.33l5.28 5.37a1 1 0 001.43-1.4l-6.82-6.93c-.5-.5-1.3-.5-1.78 0L4.28 10.3z"
+											fill="currentColor"></path>
+									</svg>
+								</div>
+								<div class="right-container">
+									<p class="max-temp light-text">Max</p>
+									<p class="temp medium-text" id="max-temp"></p>
+								</div>
+							</div>
+						</div>
+						<p class="medium-title temp-sensation" id="feels-like">
+							Feels like 25°
+						</p>
+					</div>
+				</div>
+				<div class="weather-details">
+					<div class="weather-details-card">
+						<div class="icon-left">
+							<svg
+								color="#83b4cf"
+								fill="currentColor"
+								aria-hidden="true"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M12 3c3.17 0 4.97 2.1 5.23 4.63h.08a3.69 3.69 0 110 7.37h-.85a.75.75 0 01-.09.17l-1 1.5a.75.75 0 01-1.24-.84l.56-.83h-2.23a.75.75 0 01-.09.17l-1 1.5a.75.75 0 11-1.24-.84l.56-.83H8.46a.75.75 0 01-.09.17l-1 1.5a.75.75 0 01-1.24-.84l.56-.83a3.69 3.69 0 110-7.37h.08A4.95 4.95 0 0112 3zM7.13 18.83a.75.75 0 101.24.84l1-1.5a.75.75 0 10-1.24-.84l-1 1.5zm4.2 1.04a.75.75 0 01-.2-1.04l1-1.5a.75.75 0 111.24.84l-1 1.5a.75.75 0 01-1.04.2z"
+									fill="currentColor"></path>
+							</svg>
+						</div>
+						<div class="card-details">
+							<p class="small-text light-text">Chance of rain</p>
+							<p class="card-text dark-text" id="chance-of-rain"></p>
+						</div>
+					</div>
+					<div class="weather-details-card">
+						<div class="icon-left">
+							<svg
+								class="wind-icon"
+								color="#969eb0"
+								fill="currentColor"
+								aria-hidden="true"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M12 22a10 10 0 100-20 10 10 0 000 20zm2.5-13.25a.75.75 0 011.5 0v6.5c0 .41-.34.75-.75.75h-6.5a.75.75 0 010-1.5h4.74L8.22 9.28a.75.75 0 011.06-1.06l5.22 5.17V8.75z"
+									fill="currentColor"></path>
+							</svg>
+						</div>
+						<div class="card-details">
+							<p class="small-text light-text">Wind</p>
+							<p class="card-text dark-text" id="wind"></p>
+						</div>
+					</div>
+					<div class="weather-details-card">
+						<div class="icon-left">
+							<svg
+								color="#ffc755"
+								fill="currentColor"
+								aria-hidden="true"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M12 2c.41 0 .75.34.75.75v.5a.75.75 0 01-1.5 0v-.5c0-.41.34-.75.75-.75zM8 9a4 4 0 118 0 4 4 0 01-8 0zm4.75 5.75a.75.75 0 00-1.5 0v.5a.75.75 0 001.5 0v-.5zM5.75 8a.75.75 0 000 1.5h.5a.75.75 0 000-1.5h-.5zM17 8.75c0-.41.34-.75.75-.75h.5a.75.75 0 010 1.5h-.5a.75.75 0 01-.75-.75zM6.72 5.78a.75.75 0 001.06-1.06l-.5-.5a.75.75 0 00-1.06 1.06l.5.5zm1.06 6.44a.75.75 0 00-1.06 0l-.5.5a.75.75 0 101.06 1.06l.5-.5c.3-.3.3-.77 0-1.06zm9.5-6.44a.75.75 0 11-1.06-1.06l.5-.5a.75.75 0 111.06 1.06l-.5.5zm-1.06 6.44c.3-.3.77-.3 1.06 0l.5.5a.75.75 0 11-1.06 1.06l-.5-.5a.75.75 0 010-1.06zm-13 9.62c-.33.25-.8.2-1.06-.12-.4-.51.12-1.06.12-1.06h.02a3.49 3.49 0 01.18-.15l.54-.36A16.78 16.78 0 0112 17.5a16.78 16.78 0 019.7 3.15l.01.01a.75.75 0 01-.93 1.18l-.03-.03a5.63 5.63 0 00-.58-.4A15.28 15.28 0 0012 19a15.28 15.28 0 00-8.75 2.81l-.03.02z"
+									fill="currentColor"></path>
+							</svg>
+						</div>
+						<div class="card-details">
+							<p class="small-text light-text">Sunrise</p>
+							<p class="card-text dark-text" id="sunrise"></p>
+						</div>
+					</div>
+					<div class="weather-details-card">
+						<div class="icon-left">
+							<svg
+								color="#5a7ec6"
+								fill="currentColor"
+								aria-hidden="true"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M12.75 2.75a.75.75 0 00-1.5 0v1.5a.75.75 0 001.5 0v-1.5zm6.28 2.22c.3.3.3.77 0 1.06l-1.06 1.06a.75.75 0 01-1.06-1.06l1.06-1.06c.3-.3.77-.3 1.06 0zM6.59 13a5.5 5.5 0 1110.82 0h3.84a.75.75 0 010 1.5H2.75a.75.75 0 010-1.5h3.84zm.16 3a.75.75 0 000 1.5h10.5a.75.75 0 000-1.5H6.75zm4 3a.75.75 0 000 1.5h2.5a.75.75 0 000-1.5h-2.5zM4.97 4.97c.3-.3.77-.3 1.06 0l1.06 1.06a.75.75 0 11-1.06 1.06L4.97 6.03a.75.75 0 010-1.06z"
+									fill="currentColor"></path>
+							</svg>
+						</div>
+						<div class="card-details">
+							<p class="small-text light-text">Sunset</p>
+							<p class="card-text dark-text" id="sunset"></p>
+						</div>
+					</div>
+					<div class="weather-details-card">
+						<div class="icon-left">
+							<svg
+								color="#fba087"
+								fill="currentColor"
+								aria-hidden="true"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M12 2c.41 0 .75.34.75.75v1.5a.75.75 0 01-1.5 0v-1.5c0-.41.34-.75.75-.75zm5 10a5 5 0 11-10 0 5 5 0 0110 0zm4.25.75a.75.75 0 000-1.5h-1.5a.75.75 0 000 1.5h1.5zM12 19c.41 0 .75.34.75.75v1.5a.75.75 0 01-1.5 0v-1.5c0-.41.34-.75.75-.75zm-7.75-6.25a.75.75 0 000-1.5h-1.5a.75.75 0 000 1.5h1.5zm-.03-8.53c.3-.3.77-.3 1.06 0l1.5 1.5a.75.75 0 01-1.06 1.06l-1.5-1.5a.75.75 0 010-1.06zm1.06 15.56a.75.75 0 11-1.06-1.06l1.5-1.5a.75.75 0 111.06 1.06l-1.5 1.5zm14.5-15.56a.75.75 0 00-1.06 0l-1.5 1.5a.75.75 0 001.06 1.06l1.5-1.5c.3-.3.3-.77 0-1.06zm-1.06 15.56a.75.75 0 101.06-1.06l-1.5-1.5a.75.75 0 10-1.06 1.06l1.5 1.5z"
+									fill="currentColor"></path>
+							</svg>
+						</div>
+						<div class="card-details">
+							<p class="small-text light-text">UV Index</p>
+							<p class="card-text dark-text" id="uv-index"></p>
+						</div>
+					</div>
+					<div class="weather-details-card">
+						<div class="icon-left">
+							<svg
+								color="#db8cea"
+								fill="currentColor"
+								="aria-hidden"
+								="true"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M14 5.5h7a1 1 0 011 .88v7.12a1 1 0 01-2 .12V8.9l-7.3 7.3a1 1 0 01-1.31.08l-.1-.08L9 13.9l-5.28 5.3a1 1 0 01-1.5-1.32l.08-.1 6-6a1 1 0 011.32-.08l.1.08L12 14.1l6.58-6.59H14a1 1 0 01-.99-.88V6.5a1 1 0 01.88-1H21h-7z"
+									fill="currentColor"></path>
+							</svg>
+						</div>
+						<div class="card-details">
+							<p class="small-text light-text">Pressure</p>
+							<p class="card-text dark-text" id="pressure"></p>
+						</div>
+					</div>
+					<div class="weather-details-card">
+						<div class="icon-left">
+							<svg
+								color="#6bbbea"
+								fill="currentColor"
+								aria-hidden="true"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M11.47 2.22c.3-.3.77-.3 1.06 0 .4.4 2 2.13 3.5 4.36C17.5 8.78 19 11.63 19 14.25c0 2.52-.75 4.48-2.04 5.8A6.78 6.78 0 0112 22a6.78 6.78 0 01-4.96-1.94C5.74 18.73 5 16.77 5 14.25c0-2.62 1.5-5.46 2.97-7.67 1.5-2.23 3.1-3.96 3.5-4.36z"
+									fill="currentColor"></path>
+							</svg>
+						</div>
+						<div class="card-details">
+							<p class="small-text light-text">Humidity</p>
+							<p class="card-text dark-text" id="humidity"></p>
+						</div>
+					</div>
+					<div class="weather-details-card">
+						<div class="icon-left">
+							<svg
+								color="#78e07d"
+								fill="currentColor"
+								aria-hidden="true"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M18.75 9.5a3.25 3.25 0 01.18 6.49h-.2l-.11.01h-.8c.12.31.18.65.18 1 0 1.66-1.26 3-2.93 3-1.3 0-2.23-.63-2.69-1.63a1 1 0 011.77-.93l.1.2c.14.23.37.36.82.36.53 0 .93-.42.93-1a1 1 0 00-.9-1H3a1 1 0 01-.12-2h15.87l.13-.01a1.25 1.25 0 10-1.26-1.8l-.1.23a1 1 0 01-1.83-.8 3.25 3.25 0 013.06-2.13zm-7 2.5H3a1 1 0 01-.12-2h8.87A2.25 2.25 0 109.5 7.75a1 1 0 01-2 0 4.25 4.25 0 114.48 4.24l-.23.01H3h8.75z"
+									fill="currentColor"></path>
+							</svg>
+						</div>
+						<div class="card-details">
+							<p class="small-text light-text">Gusts</p>
+							<p class="card-text dark-text" id="gusts"></p>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="location-modal-container hide">
+				<div class="location-modal">
+					<div class="close-location-modal-button">
+						<svg
+							class="close-location-modal-icon"
+							aria-hidden="true"
+							width="20"
+							height="20"
+							viewBox="0 0 20 20"
+							xmlns="http://www.w3.org/2000/svg">
+							<path
+								d="M10 2a8 8 0 110 16 8 8 0 010-16zM7.8 7.11a.5.5 0 00-.63.06l-.06.07a.5.5 0 00.06.64L9.3 10l-2.12 2.12-.06.07a.5.5 0 00.06.64l.07.06c.2.13.47.11.64-.06L10 10.7l2.12 2.12.07.06c.2.13.46.11.64-.06l.06-.07a.5.5 0 00-.06-.64L10.7 10l2.12-2.12.06-.07a.5.5 0 00-.06-.64l-.07-.06a.5.5 0 00-.64.06L10 9.3 7.88 7.17l-.07-.06z"
+								fill="currentColor"></path>
+						</svg>
+					</div>
+					<h3 class="location-modal-title text-dark text-center">
+						Locations Menu
+					</h3>
+					<div class="current-location-display">
+						<div class="current-location-input-container">
+							<label
+								for="current-location-input"
+								class="current-location-label">
+								Current Location</label
+							>
+							<input
+								type="text"
+								class="current-location"
+								readonly
+								id="current-location-input" />
+						</div>
+						<div class="action-buttons-container">
+							<button class="save-location-button">
+								<svg
+									fill="currentColor"
+									aria-hidden="true"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									xmlns="http://www.w3.org/2000/svg">
+									<path
+										d="m12 21.35l-1.45-1.32C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53z"
+										fill="currentColor"></path>
+								</svg>
+							</button>
+							<button class="set-default-location-button">
+								<svg
+									fill="currentColor"
+									aria-hidden="true"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									xmlns="http://www.w3.org/2000/svg">
+									<path
+										d="m19.184 7.805l-2.965-2.967c-2.027-2.03-3.04-3.043-4.129-2.803c-1.088.24-1.581 1.587-2.568 4.28l-.668 1.823c-.263.718-.395 1.077-.632 1.355a2.035 2.035 0 0 1-.36.332c-.296.213-.664.314-1.4.517c-1.66.458-2.491.687-2.804 1.23a1.528 1.528 0 0 0-.204.773c.004.627.613 1.236 1.83 2.455L6.7 16.216l-4.476 4.48a.764.764 0 0 0 1.08 1.08l4.475-4.48l1.466 1.468c1.226 1.226 1.839 1.84 2.47 1.84c.265 0 .526-.068.757-.2c.548-.313.778-1.149 1.239-2.822c.202-.735.303-1.102.515-1.399c.093-.129.201-.247.322-.352c.275-.238.632-.372 1.345-.64l1.844-.693c2.664-1 3.996-1.501 4.23-2.586c.235-1.086-.77-2.093-2.783-4.107"
+										fill="currentColor"></path>
+								</svg>
+							</button>
+						</div>
+					</div>
+					<div class="locations-list-container">
+						<div class="pinned-location-display mt-10">
+							<div class="pinned-location-input-container">
+								<label
+									for="pinned-location-input"
+									class="pinned-location-label">
+									Pinned Location</label
+								>
+								<input
+									type="text"
+									class="pinned-location"
+									readonly
+									id="pinned-location-input" />
+							</div>
+						</div>
+
+						<div class="saved-locations-display mt-10">
+							<label for="" class="saved-location-label">
+								Saved Locations</label
+							>
+							<div class="saved-locations-container">
+								<div class="saved-location text-center">
+									<p>No saved locations...</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="loader">
+				<div class="loader-image"></div>
+				<h3 class="loading-title">Loading assets, please wait...</h3>
+			</section>
+			<section class="hourly-brief">
+				<h3 class="brief-title text-dark">Hourly</h3>
+				<div class="hourly-cards-container"></div>
+			</section>
+			<section class="week-brief">
+				<h3 class="brief-title text-dark">This Week</h3>
+				<div class="week-cards-container"></div>
+			</section>
+		</main>
+	</body>
+	<script src="js/main.js"></script>
+</html>
