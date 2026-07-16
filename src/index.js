@@ -192,8 +192,9 @@ const formatHour = (hour) => {
 };
 
 const getIconUrl = (icon) => {
-	const iconFolder = icon.match(/day|night/g)[0];
-	const iconNumber = icon.match(/\d+/g)[2];
+	const parts = icon.split('/');
+	const iconNumber = parts[parts.length - 1].split('.')[0];
+	const iconFolder = parts[parts.length - 2];
 	return `assets/icons/${iconFolder}/${iconNumber}.svg`;
 };
 
