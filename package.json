@@ -1,12 +1,15 @@
 {
 	"name": "weather-app",
+	"homepage": "https://github.com/TejpalSandhu/Weather-app#readme",
 	"version": "1.0.0",
 	"description": "Weather App Front-End codebase",
 	"main": "index.js",
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"build": "webpack --progress --mode=production",
-		"watch": "webpack --progress --watch"
+		"watch": "webpack --progress --watch",
+		"predeploy": "npm run build",
+		"deploy": "gh-pages -d dist"
 	},
 	"repository": {
 		"type": "git",
@@ -18,12 +21,12 @@
 	"bugs": {
 		"url": "https://github.com/TejpalSandhu/Weather-app/issues"
 	},
-	"homepage": "https://github.com/TejpalSandhu/Weather-app#readme",
 	"devDependencies": {
 		"webpack": "^5.90.0",
 		"webpack-cli": "^5.1.4"
 	},
 	"dependencies": {
-		"date-fns": "^3.3.1"
+		"date-fns": "^3.3.1",
+		"gh-pages": "^6.3.0"
 	}
 }
